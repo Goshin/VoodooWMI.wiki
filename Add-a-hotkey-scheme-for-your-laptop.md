@@ -14,6 +14,7 @@ https://lwn.net/Articles/391230/
 
 Once you install and `VoodooWMI.kext` and `VoodooWMIHotkey.kext` with debug mode enabled (default), you will see the WMI devices in IORegistryExplorer are attached by the driver, and all the available WMI blocks will be listed in the `WMI-Blocks` property of `VoodooWMIController`.
 
+![WMI Blocks](https://user-images.githubusercontent.com/10056397/90335157-0862af00-dfd3-11ea-834a-decfc8981808.png)
 
 Generally, there are three kinds of WMI blocks: Data blocks (with flag `WMI_EXPENSIVE` or `WMI_STRING`) are used to query device info like the fan spinning speed. Method blocks (with flag `WMI_METHOD`) are used to invoke functions that are pre-defined in the device, like setting LED states, entering game mode, etc. Event blocks (with flag `WMI_EVENT`) indicate the events that the device may send to the system. Many platforms implement hotkeys as WMI events.
 
