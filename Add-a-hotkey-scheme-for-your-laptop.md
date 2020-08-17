@@ -5,7 +5,7 @@ This wiki page will guide you to add a new hotkey scheme for your laptop.
 
 ## Useful reference
 
-There are some wiki links to help you understand the WMI protocol.
+There are some useful article links that can help you understand the WMI protocol.
 
 [1] https://wiki.ubuntu.com/Kernel/Reference/WMI
 
@@ -32,7 +32,7 @@ kernel: (VoodooWMI) VoodooWMIController event: GUID ABBC0F72-8EA1-11D1-00A0-C906
 kernel: (VoodooWMI) VoodooWMIController::unknown event, not registered
 ```
 
-If you don't see the WMI event log, it means that Fn hotkey is not implemented as a WMI event. Some hotkeys might be translated to a key combination internally (like `Fn + F3 => Win + P` for screen mode switching), and some platforms like ThinkPad use a proprietary protocol instead of WMI. For the former case, there will be another section to cover that.
+If you don't see the WMI event log, it means that this Fn hotkey is not implemented as a WMI event. Some hotkeys might be translated to a key combination internally (like `Fn + F3 => Win + P` for screen mode switching), and some platforms like ThinkPad uses a proprietary protocol instead of WMI. For the former case, there will be another section to cover that.
 
 For each hotkey WMI event, note down the GUID, notify id, and event data.
 
@@ -48,7 +48,7 @@ Copy the `Tongfang` dict as a template and rename it, then replace the values wi
 
 `GUIDMatch` is the GUID that the scheme should match with. It can be any GUID you obtain in the last step.
 
-For each hotkey event obtained in the last step, add and fill a dict in the `WMIEvents` list, in which `GUID`, `NotifyID`, `EventData` are the values found in the log. Last, specify an action for the event by setting the `ActionID` value.
+For each hotkey event obtained in the last step, add and fill a dict item in the `WMIEvents` list, in which `GUID`, `NotifyID`, `EventData` are the values found in the log. Last, specify an action for the event by setting the `ActionID` value.
 
 For now, the available action ids are:
 
@@ -65,5 +65,7 @@ For now, the available action ids are:
 |ScreenBrightnessUp|8|
 
 ## 0x04: Done
+
+You can reload the kexts and test your hotkey scheme now.
 
 Please consider contributing your hotkey scheme to the repo by opening a pull request.
