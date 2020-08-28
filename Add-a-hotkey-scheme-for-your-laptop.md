@@ -64,6 +64,10 @@ For now, the available action ids are:
 |ScreenBrightnessDown|7|
 |ScreenBrightnessUp|8|
 
+For hotkeys that are internally translated to another key combination, you need to add a normal hotkey binding in the `PlainHotkeys` dict. Each plain hotkey binding needs an [ADB keycode](http://www.meandmark.com/keycodes.html) `KeyCode`, a [modifier combination](https://github.com/phracker/MacOSX-SDKs/blob/ef9fe35d5691b6dd383c8c46d867a499817a01b6/MacOSX10.6.sdk/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/Headers/Events.h#L125-L129) `Modifiers`, and an action id `ActionID` as listed above for the hotkey.
+
+![Plain hotkey](https://user-images.githubusercontent.com/10056397/91563754-b1989600-e93f-11ea-84a2-97543fb7de2f.png)
+
 ## 0x04: Done
 
 You can reload the kexts and test your hotkey scheme now.
